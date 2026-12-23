@@ -17,7 +17,7 @@ const S=[
 ["2\u2605 Uncap",[["NWQ",10],["Luster",30],["Veritas",100],["Verdant Azurite",20],["Verum Proof",150],["Astra",50],["Idean",30]]],
 ["3\u2605 Uncap",[["NWQ",20],["Luster",50],["Veritas",130],["Six-Dragon Jewel",20],["Verum Proof",200],["Astra",100],["Idean",70]]],
 ["4\u2605 Uncap",[["NWQ",20],["Luster",60],["Veritas",150],["Six-Dragon Jewel",30],["Verum Proof",250],["Astra",120],["Idean",100]]],
-["5\u2605 Uncap",[["NWQ",30],["Luster",70],["Veritas",170],["Six Dragon Advent",30],["Astra",140],["Idean",130],["Eternity Sand",3]]],
+["5\u2605 Uncap",[["NWQ",30],["Luster",70],["Veritas",170],["Six Dragon Advent",30],["Arcarum Fragment",30],["Astra",140],["Idean",130],["Eternity Sand",3]]],
 ["1st Domain",[["Genesis Fragment",30],["Verum Proof",120],["Sephira Stone",5],["Haze",20]]],
 ["2nd Domain",[["Urn",30],["Verum Proof",240],["Sephira Stone",10],["Haze",30],["Astra",30]]],
 ["3rd Domain",[["M2 Omega Anima",10],["Veritas",30],["Astra",40],["Idean",40],["Arcarum Fragment",10],["Sephira Stone",15]]],
@@ -29,6 +29,7 @@ const DEF={"NWQ":0,"Luster":0,"Veritas":0,"Malice Fragment":0,"Verum Proof":0,"A
 const KEY="evoker-flb-v2";
 const ELS=["fire","water","earth","wind","dark","light"];
 let st={stock:{...DEF},done:{},fold:{},ok:{},sumC:false,totC:false,el:null,sel:false,ch:{},rng:{}};
+try{const F=window.__FLB__,SK="evoker-flb-snap";if(F&&F.id){if(sessionStorage.getItem(SK)===F.id){if(localStorage.getItem(KEY))window.__FLB__=null}else{Object.keys(F).forEach(k=>{if(k!=="id")localStorage.setItem(k,F[k])});sessionStorage.setItem(SK,F.id)}}}catch(e){}
 try{const r=(window.__FLB__&&window.__FLB__[KEY])||localStorage.getItem(KEY);if(r){const p=JSON.parse(r);st.stock={...DEF,...p.stock};for(const o of ["M2"]){if(p.stock&&p.stock[o]!=null&&p.stock["M2 Omega Anima"]==null)st.stock["M2 Omega Anima"]=p.stock[o];delete st.stock[o]}if(p.stock&&p.stock["Sunlight Stone"]!=null&&p.stock["Sunlight Stone / Radiant Prajnite"]==null)st.stock["Sunlight Stone / Radiant Prajnite"]=p.stock["Sunlight Stone"];delete st.stock["Sunlight Stone"];st.done=p.done||{};st.fold=p.fold||{};st.ok=p.ok||{};st.sumC=!!p.sumC;st.totC=!!p.totC;st.sel=!!p.sel;st.el=(st.sel&&ELS.indexOf(p.el)>=0)?p.el:null;st.ch=p.ch||{};st.rng=p.rng||{}}}catch(e){}
 if(st.stock["Luster Terra"]!==undefined){if(!st.stock["Terra Luster"])st.stock["Terra Luster"]=st.stock["Luster Terra"];delete st.stock["Luster Terra"]}
 function migrateKeys(){S.forEach(([name],idx)=>{const k="s"+idx,c=[name,name.replace("\u2605","&#9733;"),name.replace("\u2605","&#x2605;")];[st.done,st.fold,st.ok].forEach(o=>{c.forEach(n=>{if(o[n]!==undefined){if(o[k]===undefined)o[k]=o[n];delete o[n]}})})})}
@@ -36,8 +37,8 @@ migrateKeys();
 (()=>{[st.done,st.fold,st.ok].forEach(o=>{Object.keys(o).forEach(k=>{if(/^s[0-9]+$/.test(k)){o["fire_"+k]=o[k];delete o[k]}})})})();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const T={
-id:{rngFrom:"Mulai dari step",rngTo:"Sampai step",rngSum:"Dihitung",rngSteps:"step",rngTot:"Total material range terpilih",full:"Layar penuh",fullFail:"Layar penuh diblokir oleh Google Sites. Coba ubah bentuk kotak embed (lebih sempit dan tinggi).",navTotal:"Total",navLack:"Kurang",navStock:"Stok",navSteps:"Step",settings:"Pengaturan",about:"About",close:"Tutup",aboutBody:"Website ini dirancang hanya untuk membantu dalam penggunaan kalkulator saja. Untuk fitur seperti TC akan diupdate ke depannya, dan setelahnya akan menjadi web statis. Terima kasih telah menggunakannya dengan bijak.",aboutMore:"Kamu juga bisa melihat full source code di",disc:"Disclaimer!",discBody:"Saran yang berada di dalam website ini berdasarkan pemain yang telah berpengalaman dalam farming. Semua proses setiap akun bisa saja berbeda skenario. Tolong untuk tetap selalu cari informasi yang lebih lengkap dalam proses farming, ya!",language:"Bahasa",display:"Tampilan",light:"\u2600\ufe0f Terang",dark:"\ud83c\udf19 Gelap",sub:"Isi stok material kamu saat ini. Kebutuhan dihitung berurutan per step.",stepReady:"step siap",lackMat:"material kurang",met:"kebutuhan terpenuhi",h2dom:"Domain 1 \u2013 4",h2all:"Total farming",farmTip:"Saran farming:",copyLink:"Salin link",linkHint:"Buka gambar di browser/app yang sudah login ke game. Kalau terlempar ke Sign in: salin link (ikon kiri), lalu tempel di address bar tab game yang sudah login.",contactTxt:"Saran, masukan, atau pertanyaan hubungi:",countFrom:"Dihitung dari step yang belum dikerjakan:",allDoneAll:"Semua step sudah dikerjakan.",pickEl:"Pilih element untuk memulai.",pickChar:"Pilih karakter untuk menampilkan kalkulator.",soon:"Element ini belum diatur. Segera hadir.",splitNote:"Elemen Dark/Light: Luster, Verum Proof, dan Gospel dibagi menjadi dua material!",h2total:"Uncap 1 \u2013 5\u2605",h2lack:"Yang masih perlu dicari",h2stock:"Stok saat ini",h2steps:"Detail per step",reset:"Kembalikan stok awal",done:"Selesai",lack:"kurang",clear:"CLEAR!",chk:"Sudah dikerjakan",material:"Material",need:"Butuh",avail:"Tersedia",shortage:"Kurang",totalNeed:"Total butuh",stock:"Stok",toFind:"Perlu dicari",allOk:"Semua material sudah cukup. Siap lanjut!",confirm:"Kembalikan semua stok ke nilai awal?"},
-en:{rngFrom:"Start from step",rngTo:"Until step",rngSum:"Calculating",rngSteps:"steps",rngTot:"Total materials for selected range",full:"Full screen",fullFail:"Full screen was blocked by Google Sites. Try reshaping the embed box (narrower and taller).",navTotal:"Totals",navLack:"Short",navStock:"Stock",navSteps:"Steps",settings:"Settings",about:"About",close:"Close",aboutBody:"This website is designed only to help with using the calculator. Features such as TC will be updated in the future, and after that it will become a static website. Thank you for using it wisely.",aboutMore:"You can also view the full source code on",disc:"Disclaimer!",discBody:"The suggestions on this website are based on experienced farming players. The process can be different for every account. Please always look for more complete information while farming!",language:"Language",display:"Display",light:"\u2600\ufe0f Light",dark:"\ud83c\udf19 Dark",sub:"Enter your current material stock. Requirements are calculated in order, step by step.",stepReady:"steps ready",lackMat:"materials short",met:"requirements met",h2dom:"Domain 1 \u2013 4",h2all:"Total farming",farmTip:"Suggested farming:",copyLink:"Copy link",linkHint:"Open an image in a browser/app already logged in to the game. Sent to Sign in? Copy the link (left icon) and paste it into the address bar of a logged-in game tab.",contactTxt:"Suggestions, feedback, or questions? Contact:",countFrom:"Counted from steps not yet completed:",allDoneAll:"All steps are completed.",pickEl:"Choose an element to get started.",pickChar:"Choose a character to show the calculator.",soon:"This element is not set up yet. Coming soon.",splitNote:"Dark/Light element: Luster, Verum Proof, and Gospel are split into two materials!",h2total:"Uncap 1 \u2013 5\u2605",h2lack:"Still need to farm",h2stock:"Current stock",h2steps:"Details per step",reset:"Reset to default stock",done:"Done",lack:"short",clear:"CLEAR!",chk:"Already completed",material:"Material",need:"Need",avail:"Available",shortage:"Short",totalNeed:"Total need",stock:"Stock",toFind:"To farm",allOk:"You have enough of every material. Ready to go!",confirm:"Reset all stock to the default values?"}};
+id:{rngFrom:"Mulai dari step",rngTo:"Sampai step",rngSum:"Dihitung",rngSteps:"step",rngTot:"Total material range terpilih",full:"Layar penuh",fullFail:"Layar penuh diblokir oleh Google Sites. Coba ubah bentuk kotak embed (lebih sempit dan tinggi).",navTotal:"Total",navLack:"Kurang",navStock:"Stok",navSteps:"Step",settings:"Pengaturan",about:"About",close:"Tutup",aboutBody:"Website ini dirancang hanya untuk membantu dalam penggunaan kalkulator saja. Untuk fitur seperti TC akan diupdate ke depannya, dan setelahnya akan menjadi web statis. Terima kasih telah menggunakannya dengan bijak.",aboutMore:"Kamu juga bisa melihat full source code di",disc:"Disclaimer!",discBody:"Saran yang berada di dalam website ini berdasarkan pemain yang telah berpengalaman dalam farming. Semua proses setiap akun bisa saja berbeda skenario. Tolong untuk tetap selalu cari informasi yang lebih lengkap dalam proses farming, ya!",language:"Bahasa",display:"Tampilan",light:"\u2600\ufe0f Terang",dark:"\ud83c\udf19 Gelap",sub:"Isi stok material kamu saat ini. Kebutuhan dihitung berurutan per step.",stepReady:"step siap",lackMat:"material kurang",met:"kebutuhan terpenuhi",h2dom:"Domain 1 \u2013 4",h2all:"Total farming",farmTip:"Saran farming",gameAddr:"Alamat game",copyLink:"Salin link",copied:"Link tersalin!",copyFail:"Gagal menyalin",openGame:"Buka di game",linkHint:"Pastikan kamu sudah login ke game di browser ini. Kalau malah masuk ke halaman Sign in, tekan Salin link lalu tempel di address bar tab game yang sudah login.",contactTxt:"Saran, masukan, atau pertanyaan hubungi:",countFrom:"Dihitung dari step yang belum dikerjakan:",allDoneAll:"Semua step sudah dikerjakan.",pickEl:"Pilih element untuk memulai.",pickChar:"Pilih karakter untuk menampilkan kalkulator.",soon:"Element ini belum diatur. Segera hadir.",splitNote:"Elemen Dark/Light: Luster, Verum Proof, dan Gospel dibagi menjadi dua material!",h2total:"Uncap 1 \u2013 5\u2605",h2lack:"Yang masih perlu dicari",h2stock:"Stok saat ini",h2steps:"Detail per step",reset:"Kembalikan stok awal",done:"Selesai",lack:"kurang",clear:"CLEAR!",chk:"Sudah dikerjakan",material:"Material",need:"Butuh",avail:"Tersedia",shortage:"Kurang",totalNeed:"Total butuh",stock:"Stok",toFind:"Perlu dicari",allOk:"Semua material sudah cukup. Siap lanjut!",confirm:"Kembalikan semua stok ke nilai awal?"},
+en:{rngFrom:"Start from step",rngTo:"Until step",rngSum:"Calculating",rngSteps:"steps",rngTot:"Total materials for selected range",full:"Full screen",fullFail:"Full screen was blocked by Google Sites. Try reshaping the embed box (narrower and taller).",navTotal:"Totals",navLack:"Short",navStock:"Stock",navSteps:"Steps",settings:"Settings",about:"About",close:"Close",aboutBody:"This website is designed only to help with using the calculator. Features such as TC will be updated in the future, and after that it will become a static website. Thank you for using it wisely.",aboutMore:"You can also view the full source code on",disc:"Disclaimer!",discBody:"The suggestions on this website are based on experienced farming players. The process can be different for every account. Please always look for more complete information while farming!",language:"Language",display:"Display",light:"\u2600\ufe0f Light",dark:"\ud83c\udf19 Dark",sub:"Enter your current material stock. Requirements are calculated in order, step by step.",stepReady:"steps ready",lackMat:"materials short",met:"requirements met",h2dom:"Domain 1 \u2013 4",h2all:"Total farming",farmTip:"Suggested farming",gameAddr:"Game address",copyLink:"Copy link",copied:"Link copied!",copyFail:"Copy failed",openGame:"Open in game",linkHint:"Make sure you are logged in to the game in this browser. If you land on the Sign in page, press Copy link and paste it into the address bar of a logged-in game tab.",contactTxt:"Suggestions, feedback, or questions? Contact:",countFrom:"Counted from steps not yet completed:",allDoneAll:"All steps are completed.",pickEl:"Choose an element to get started.",pickChar:"Choose a character to show the calculator.",soon:"This element is not set up yet. Coming soon.",splitNote:"Dark/Light element: Luster, Verum Proof, and Gospel are split into two materials!",h2total:"Uncap 1 \u2013 5\u2605",h2lack:"Still need to farm",h2stock:"Current stock",h2steps:"Details per step",reset:"Reset to default stock",done:"Done",lack:"short",clear:"CLEAR!",chk:"Already completed",material:"Material",need:"Need",avail:"Available",shortage:"Short",totalNeed:"Total need",stock:"Stock",toFind:"To farm",allOk:"You have enough of every material. Ready to go!",confirm:"Reset all stock to the default values?"}};
 let lang="id";
 const t=k=>T[lang][k];
 const fmt=n=>Number(n).toLocaleString(lang==="id"?"id-ID":"en-US");
@@ -111,20 +112,20 @@ button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-v
 .el-fire{--ec:#e0522b}.el-water{--ec:#2f7fd8}.el-earth{--ec:#a8742c}.el-wind{--ec:#2e9e5b}.el-dark{--ec:#7e8da3}.el-light{--ec:#d9a400}
 .elnote{font-size:13px;color:var(--ink);background:var(--card);border:1px solid var(--edge);border-radius:14px;padding:9px 14px;margin:0 0 14px}
 
-.hint{color:#fff;font-size:15px;text-align:center;padding:26px 8px;overflow:hidden;max-height:140px;transition:max-height .65s cubic-bezier(.4,0,.2,1),opacity .4s ease,padding .65s cubic-bezier(.4,0,.2,1)}
+.hint{color:#fff;font-size:15px;text-align:center;padding:26px 8px;overflow:hidden;max-height:140px;transition:opacity .3s ease}
 .hint.off{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
 .chars{display:flex;gap:12px;margin:0 0 14px}
 .ch{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:20px;text-align:left;font-size:15px;box-shadow:var(--shadow)}
 .ch img{width:56px;height:56px;border-radius:14px;object-fit:cover;flex-shrink:0}
 .chars[data-e="fire"]{--ac:#e0522b}.chars[data-e="water"]{--ac:#2f7fd8}.chars[data-e="earth"]{--ac:#a8742c}.chars[data-e="wind"]{--ac:#2e9e5b}.chars[data-e="dark"]{--ac:#7e8da3}.chars[data-e="light"]{--ac:#d9a400}
-.ch,.ch img{transition:all .65s cubic-bezier(.4,0,.2,1)}
+.ch{transition:flex .42s cubic-bezier(.22,.8,.3,1),opacity .3s ease,filter .3s ease,background .2s ease,border-color .3s ease,box-shadow .3s ease}
 .ch{position:relative;isolation:isolate}
-.ch:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:19px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac,var(--acc)) 34%,var(--tileh)),color-mix(in srgb,var(--ac,var(--acc)) 16%,var(--tile)));opacity:0;transition:opacity .65s cubic-bezier(.4,0,.2,1)}
+.ch:before{content:"";position:absolute;inset:0;z-index:-1;border-radius:19px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac,var(--acc)) 34%,var(--tileh)),color-mix(in srgb,var(--ac,var(--acc)) 16%,var(--tile)));opacity:0;transition:opacity .3s ease}
 .ch.on:before{opacity:1}
 .ch.on{border-color:var(--ac,var(--acc));box-shadow:0 0 0 1px var(--ac,var(--acc)),0 8px 22px color-mix(in srgb,var(--ac,var(--acc)) 35%,transparent);font-weight:700}
 .chars.focus .ch:not(.on){flex:0 0 78px;padding:8px;justify-content:center;gap:0;opacity:.75;filter:grayscale(.4)}
 .chars.focus .ch:not(.on):hover,.chars.focus .ch:not(.on):focus-visible{opacity:1;filter:none}
-.ch span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:200px;transition:opacity .4s ease,max-width .65s cubic-bezier(.4,0,.2,1)}
+.ch span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:200px;transition:opacity .25s ease,max-width .42s cubic-bezier(.22,.8,.3,1)}
 .chars.focus .ch:not(.on) span{opacity:0;max-width:0}
 
 .rng,.prog{margin:0 0 14px}
@@ -165,6 +166,7 @@ th:first-child,td:first-child{text-align:left}td:first-child{white-space:normal}
 tbody tr:last-child td{border-bottom:0}
 th{color:var(--mute);font-weight:600;font-size:12px}
 .tab .card{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.lackcol{display:contents}
 #summary{padding:0;background:none;border:0;border-radius:0}
 .remain{font-size:12px;color:var(--mute);padding:0 0 8px}
 .empty{color:var(--ok);padding:6px 0}
@@ -186,20 +188,25 @@ h2.fold{cursor:pointer;user-select:none}h2.fold.c{margin-bottom:0}
 .chk{font-size:13px;color:var(--mute);display:flex;gap:7px;align-items:center;cursor:pointer}
 
 .tip{border-bottom:1px dotted var(--mute);cursor:help}
-.tipbox{position:fixed;z-index:60;max-width:264px;padding:10px 12px;border-radius:14px;background:var(--solid);color:var(--ink);border:1px solid var(--edge);font-size:12px;line-height:1.4;box-shadow:0 12px 32px rgba(0,0,0,.42)}
-.tipimgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tipimgs a{position:relative;display:block;width:72px;color:inherit;text-decoration:none;border-radius:6px}
-.tipimgs a:hover figcaption,.tipimgs a:focus-visible figcaption{text-decoration:underline}
-.tipimgs a:hover img{outline:2px solid var(--acc)}
-.tipext{position:absolute;top:3px;right:3px;display:flex;padding:2px;border-radius:4px;background:#fff;color:#2f6fd6;box-shadow:0 1px 2px rgba(0,0,0,.35)}
-.tipext svg,.tipcopy svg{display:block}
-.tipcell{position:relative;width:72px}
-.tipcopy{position:absolute;top:3px;left:3px;display:flex;margin:0;padding:4px;border:0;border-radius:4px;background:#fff;color:#2f6fd6;box-shadow:0 1px 2px rgba(0,0,0,.35);cursor:pointer}
-.tipcopy.ok{color:#1e8e3e}.tipcopy.no{color:#c5221f}
-.tiphint{margin-top:6px;font-size:11px;line-height:1.35;color:var(--mute)}
-.tipimgs figure{margin:0;width:72px}
-.tipimgs img{display:block;width:72px;height:50px;border-radius:6px}
-.tipimgs figcaption{margin-top:2px;font-size:10px;line-height:1.2;word-break:break-word}
+.tipbox{position:fixed;z-index:60;width:min(424px,calc(100vw - 16px));max-height:calc(100vh - 16px);overflow:auto;padding:16px;border-radius:20px;background:var(--solid);color:var(--ink);border:1px solid var(--edge);font-size:14px;line-height:1.5;box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.tiphead{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.tiphead img{width:40px;height:40px;object-fit:contain;flex-shrink:0}
+.tiphead small{display:block;font-size:12px;line-height:1.3;color:var(--mute)}
+.tiphead b{display:block;font-size:17px;line-height:1.3;color:var(--head)}
+.tipsrc{margin:0 0 8px}.tipsrc b{display:block;color:var(--head)}
+.tipimgs{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.tipcell{display:flex;align-items:center;gap:12px;padding:10px;border-radius:14px;background:var(--tile);border:1px solid var(--line)}
+.tippic{flex-shrink:0;border-radius:10px}
+.tippic img{display:block;width:104px;height:73px;object-fit:cover;border-radius:10px}
+.tipinfo{flex:1;min-width:0}
+.tipname{font-size:15px;font-weight:700;line-height:1.3;color:var(--head);overflow-wrap:break-word}
+.tipact{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tipbtn{display:inline-flex;flex:1 1 auto;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);font-size:13px;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap}
+.tipbtn svg{display:block;flex-shrink:0}
+.tipbtn.go{background:var(--fill);color:var(--onfill);border-color:transparent}
+.tipbtn.ok{background:var(--okbg);color:var(--ok);border-color:currentColor}.tipbtn.no{background:var(--badbg);color:var(--bad);border-color:currentColor}
+.tiphint{margin-top:12px;font-size:12px;line-height:1.5;color:var(--mute)}
+@media (max-width:600px){.tipbox{padding:14px}.tippic img{width:92px;height:64px}.tipbtn{min-height:42px}}
 
 .contact{display:flex;align-items:center;gap:14px;padding:14px}
 .contact>img{width:76px;height:76px;border-radius:18px;object-fit:cover;flex-shrink:0}
@@ -227,15 +234,15 @@ h2.fold{cursor:pointer;user-select:none}h2.fold.c{margin-bottom:0}
 button:hover{background:var(--tileh)}
 .seg button.on:hover,:host([data-short]) #qnav button.on:hover{background:var(--fill)}
 .el:hover{background:none}
-.tipcopy:hover{background:#fff}
+.tipbtn.go:hover{background:var(--fill);opacity:.88}
 .grid label:hover{background:var(--tileh)}
 }
 @keyframes flbIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes flbFade{from{opacity:0}to{opacity:1}}
 @keyframes chPop{0%{transform:scale(.96)}55%{transform:scale(1.02)}100%{transform:scale(1)}}
-:host([data-anim]) .prog,:host([data-anim]) .tab{animation:flbIn .75s cubic-bezier(.22,.61,.36,1) both}
-:host([data-anim]) .prog{animation-delay:.3s}:host([data-anim]) .tab{animation-delay:.42s}
-:host([data-anim]) .ch.on{animation:chPop .8s ease}
+:host([data-anim]) .prog,:host([data-anim]) .tab{animation:flbIn .5s cubic-bezier(.22,.61,.36,1) both}
+:host([data-anim]) .prog{animation-delay:.1s}:host([data-anim]) .tab{animation-delay:.18s}
+:host([data-anim]) .ch.on{animation:chPop .45s ease}
 @keyframes chIn{from{opacity:0;transform:translateY(22px) scale(.92)}to{opacity:1;transform:none}}
 :host([data-anim][data-view="chars"]) .ch{animation:chIn .55s cubic-bezier(.34,1.3,.64,1) both}
 :host([data-anim][data-view="chars"]) .ch:nth-child(2){animation-delay:.12s}
@@ -336,7 +343,7 @@ table{font-size:13px}th,td{padding:8px 4px}th{font-size:11px;white-space:normal;
 :host(:not([data-short]):not([data-view="calc"])) .ch img{width:64px;height:64px;border-radius:14px}
 }
 @media (min-width:1200px){
-:host(:not([data-short])[data-view="calc"]) .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);grid-template-rows:auto auto auto auto auto 1fr auto auto;column-gap:18px;align-items:start}
+:host(:not([data-short])[data-view="calc"]) .content{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,410px);grid-template-rows:auto auto auto auto auto max-content 1fr auto;column-gap:18px;align-items:start}
 :host(:not([data-short])[data-view="calc"]) .content>*{grid-column:1/-1}
 :host(:not([data-short])) .elnote{grid-row:1}
 :host(:not([data-short])) .hint{grid-row:2}
@@ -345,7 +352,8 @@ table{font-size:13px}th,td{padding:8px 4px}th{font-size:11px;white-space:normal;
 :host(:not([data-short])[data-view="calc"]) .content>.prog{grid-column:2;grid-row:4;align-self:stretch}
 :host(:not([data-short])[data-view="calc"]) .content>.tab[data-t="stock"]{grid-column:1;grid-row:5}
 :host(:not([data-short])[data-view="calc"]) .content>.tab[data-t="steps"]{grid-column:1;grid-row:6}
-:host(:not([data-short])[data-view="calc"]) .content>.tab[data-t="lack"]{grid-column:2;grid-row:5/span 2;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--mute) transparent}
+:host(:not([data-short])[data-view="calc"]) .content>.lackcol{display:flow-root;grid-column:2;grid-row:5/span 2;align-self:stretch}
+:host(:not([data-short])[data-view="calc"]) .lackcol>.tab{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--mute) transparent}
 :host(:not([data-short])) .contact{grid-row:7}
 :host(:not([data-short])) .foot{grid-row:8}
 }
@@ -355,6 +363,7 @@ table{font-size:13px}th,td{padding:8px 4px}th{font-size:11px;white-space:normal;
 <div id="panel" class="panel" hidden>
 <div class="row"><span data-i="language"></span><div class="seg"><button type="button" data-lang="id">Indonesia</button><button type="button" data-lang="en">English</button></div></div>
 <div class="row"><span data-i="display"></span><div class="seg"><button type="button" data-th="light" data-i="light"></button><button type="button" data-th="dark" data-i="dark"></button></div></div>
+<div class="row"><span data-i="gameAddr"></span><div class="seg"><button type="button" data-host="game.granbluefantasy.jp">GBF</button><button type="button" data-host="gbf.game.mbga.jp">Mobage</button></div></div>
 <div class="row"><button id="aboutBtn" type="button" class="aboutbtn" data-i="about"></button></div>
 </div></div></div>
 
@@ -377,10 +386,10 @@ table{font-size:13px}th,td{padding:8px 4px}th{font-size:11px;white-space:normal;
 <p style="margin-top:10px"><button id="reset" data-i="reset"></button></p>
 </section>
 
-<section class="tab" data-t="lack">
+<div class="lackcol"><section class="tab" data-t="lack">
 <h2 id="hLack" class="fold" role="button" tabindex="0" aria-expanded="true"><span class="chev">&#9662;</span> <span data-i="h2lack"></span></h2>
 <div class="card wrap" id="summary"></div>
-</section>
+</section></div>
 
 <section class="tab" data-t="steps">
 <h2 id="hSteps" data-i="h2steps"></h2>
@@ -442,7 +451,7 @@ function render(){
   const{out:all,tot}=calc();const out=all.filter(s=>!s.off);
   {const[ra,rb]=getR();$("rInfo").innerHTML=t("rngSum")+": <b>"+S[ra][0]+"</b> \u2192 <b>"+S[rb][0]+"</b> ("+(rb-ra+1)+" "+t("rngSteps")+")"}
   // steps
-  let chg=false;
+  let chg=false;const af=sh.activeElement,fd=af&&af.dataset,fsel=fd&&(fd.fold?`[data-fold="${fd.fold}"]`:fd.step?`[data-step="${fd.step}"]`:"");
   $("steps").innerHTML=out.map((s,i)=>{
     const lack=s.rows.filter(r=>r.short>0).length;
     const ok=s.skip||lack===0;if(st.ok[s.key]!==ok){st.ok[s.key]=ok;chg=true}
@@ -451,6 +460,7 @@ function render(){
     const body=s.rows.map(r=>`<tr><td>${tw(r.m)}</td><td>${fmt(r.need)}</td><td>${s.skip?"\u2013":fmt(r.avail)}</td><td>${s.skip?"\u2013":r.short>0?`<span class="short">${fmt(r.short)}</span>`:`<span class="clear">${t("clear")}</span>`}</td></tr>`).join("");
     return`<div class="card step ${s.skip?"done":""} ${col?"collapsed":""}" style="--c:${GC[grp(s.name)]}"><header data-fold="${s.key}" role="button" tabindex="0" aria-expanded="${!col}"><span class="chev">\u25be</span><h3>${s.name}</h3>${badge}<label class="chk"><input type="checkbox" data-step="${s.key}" ${s.skip?"checked":""}> ${t("chk")}</label></header><div class="wrap"><table><thead><tr><th>${t("material")}</th><th>${t("need")}</th><th>${t("avail")}</th><th>${t("shortage")}</th></tr></thead><tbody>${body}</tbody></table></div></div>`;
   }).join("");
+  if(fsel){const n=$("steps").querySelector(fsel);if(n)n.focus({preventScroll:true})}
   if(chg)save();
   // summary
   const lacks=Object.keys(tot).map(m=>({m,need:tot[m],have:st.stock[m],short:Math.max(0,tot[m]-st.stock[m])})).filter(x=>x.short>0).sort((a,b)=>a.m.localeCompare(b.m));
@@ -590,6 +600,7 @@ $("qnav").addEventListener("click",e=>{const g=e.target.dataset.go;if(!g)return;
 const TK="evoker-flb-theme",LK="evoker-flb-lang",root=host;
 const getL=k=>{if(window.__FLB__&&window.__FLB__[k])return window.__FLB__[k];try{return localStorage.getItem(k)}catch(e){return null}};
 const setL=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const HK="evoker-flb-host";let gameHost="game.granbluefantasy.jp";function applyHost(h){gameHost=h==="gbf.game.mbga.jp"?h:"game.granbluefantasy.jp";sh.querySelectorAll("[data-host]").forEach(b=>b.classList.toggle("on",b.dataset.host===gameHost))}
 const PAGE_BG={light:"#566d8a",dark:"#0a182b"};function applyTheme(m){root.setAttribute("data-theme",m);document.documentElement.style.background=document.body.style.background=PAGE_BG[m]||PAGE_BG.light;{const mc=document.querySelector("meta[name=theme-color]");if(mc)mc.content=PAGE_BG[m]||PAGE_BG.light}sh.querySelectorAll("[data-th]").forEach(b=>b.classList.toggle("on",b.dataset.th===m))}
 function applyLang(l){lang=l;root.lang=l;
   sh.querySelectorAll("[data-i]").forEach(el=>el.textContent=t(el.dataset.i));
@@ -598,8 +609,10 @@ function applyLang(l){lang=l;root.lang=l;
 const fitEmbed=()=>{host.toggleAttribute("data-embed",window.self!==window.top);host.toggleAttribute("data-short",Math.min(window.innerHeight,519)===window.innerHeight);if(host.hasAttribute("data-short")&&!host.hasAttribute("data-tab"))setTab("hStock")};fitEmbed();window.addEventListener("resize",fitEmbed);
 applyTheme(getL(TK)||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 applyLang(getL(LK)||"id");
+applyHost(getL(HK));
 $("panel").addEventListener("click",e=>{
   const l=e.target.dataset.lang,m=e.target.dataset.th;
+  if(e.target.dataset.host){setL(HK,e.target.dataset.host);applyHost(e.target.dataset.host)}
   if(l){setL(LK,l);applyLang(l)}
   if(m){setL(TK,m);applyTheme(m)}
 });
@@ -620,7 +633,7 @@ $("full").addEventListener("click",()=>{
 let ok=false;
 try{
 const L="\u003c",pre={};
-pre[KEY]=JSON.stringify(st);pre[TK]=root.getAttribute("data-theme");pre[LK]=lang;
+pre.id=Date.now()+"-"+Math.random();pre[KEY]=JSON.stringify(st);pre[TK]=root.getAttribute("data-theme");pre[LK]=lang;
 const js=JSON.stringify(pre).split(L).join("\\u003c");
 const bg=PAGE_BG[root.getAttribute("data-theme")]||PAGE_BG.light;
 const html=L+"!DOCTYPE html>"+L+"html lang=\""+lang+"\">"+L+"head>"+L+"meta charset=\"utf-8\">"+L+"meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">"+L+"title>Evoker FLB Tracker"+L+"/title>"+L+"style>html,body{margin:0;background:"+bg+"}"+L+"/style>"+L+"/head>"+L+"body>"+L+"div id=\"flbErr\" style=\"display:none\">"+L+"/div>"+L+"div id=\"flb-root\">"+L+"/div>"+L+"script>window.__FLB__="+js+";"+L+"/script>"+L+"script>"+SRC+L+"/script>"+L+"/body>"+L+"/html>";
@@ -631,7 +644,7 @@ if(!ok){const m=document.getElementById("flbErr");if(m){m.style.display="block";
 });
 $("reset").addEventListener("click",()=>{
   if(!confirm(t("confirm")))return;
-  st={stock:{...DEF},done:{},fold:{},ok:{},sumC:st.sumC,totC:st.totC,el:st.el,sel:st.sel,ch:st.ch,rng:st.rng};save();buildStocks();render();
+  st.stock={...DEF};save();buildStocks();render();
 });
 let animT;const playIn=()=>{clearTimeout(animT);host.removeAttribute("data-anim");void host.offsetWidth;host.setAttribute("data-anim","");animT=setTimeout(()=>host.removeAttribute("data-anim"),1500)};
 let lastTap={k:"",t:0},closing=false;const isDbl=k=>{const n=Date.now(),d=lastTap.k===k&&n-lastTap.t<400;lastTap=d?{k:"",t:0}:{k,t:n};return d};
@@ -681,8 +694,29 @@ $("els").addEventListener("click",e=>{const b=e.target.closest("[data-el]"),v=b&
 const tipEnemies=tip=>Object.keys(EN).map(n=>[tip.indexOf(n),n]).filter(x=>x[0]>=0).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
 let tipTimer=0;
 const copyTxt=s=>{const fb=()=>{const ta=document.createElement("textarea");ta.value=s;ta.style.cssText="position:fixed;opacity:0";$("tipbox").append(ta);ta.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();return ok};try{if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(s).then(()=>true,fb)}catch(e){}return Promise.resolve(fb())};
-const copyBtn=u=>{const b=document.createElement("button");b.type="button";b.className="tipcopy";b.title=t("copyLink");b.setAttribute("aria-label",t("copyLink"));const ic=p=>'<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';const base=ic('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>');b.innerHTML=base;let tm;b.addEventListener("click",()=>{copyTxt(u).then(ok=>{clearTimeout(tm);b.classList.toggle("ok",ok);b.classList.toggle("no",!ok);b.innerHTML=ic(ok?'<path d="M5 13l4 4L19 7"/>':'<path d="M6 6l12 12"/><path d="M18 6L6 18"/>');tm=setTimeout(()=>{b.classList.remove("ok","no");b.innerHTML=base},1500)})});return b};
-const showTip=el=>{clearTimeout(tipTimer);const tb=$("tipbox"),tip=el.dataset.tip,en=tipEnemies(tip);tb.textContent=t("farmTip")+" "+tip;if(en.length){const g=document.createElement("div");g.className="tipimgs";en.forEach(n=>{const f=document.createElement("figure"),i=document.createElement("img"),c=document.createElement("figcaption");i.src=EN[n];i.alt="";i.width=72;i.height=50;c.textContent=n;f.append(i,c);if(EG[n]){const u="https://game.granbluefantasy.jp/#"+EG[n],a=document.createElement("a");a.href=u;a.rel="noreferrer";if(window.self!==window.top){a.target="_blank";a.addEventListener("click",e=>{try{window.top.location.href=u;e.preventDefault()}catch(_){}})}a.append(f);const x=document.createElement("span");x.className="tipext";x.innerHTML='<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/><path d="M14 4h6v6"/><path d="M20 4l-9 9"/></svg>';a.append(x);const w=document.createElement("div");w.className="tipcell";w.append(a,copyBtn(u));g.append(w)}else g.append(f)});tb.append(g);if(en.some(n=>EG[n])){const h=document.createElement("div");h.className="tiphint";h.textContent=t("linkHint");tb.append(h)}}tb.hidden=false;const r=el.getBoundingClientRect(),w=tb.offsetWidth,h=tb.offsetHeight;const x=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-w-8));let y=r.top-h-8;if(8>y)y=r.bottom+8;y=Math.max(8,Math.min(y,window.innerHeight-h-8));tb.style.left=x+"px";tb.style.top=y+"px"};
+const tipSvg=p=>'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const mk=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+const copyBtn=u=>{const b=mk("button","tipbtn");b.type="button";b.setAttribute("aria-live","polite");const set=(cls,p,k)=>{b.classList.remove("ok","no");if(cls)b.classList.add(cls);b.innerHTML=tipSvg(p);b.append(mk("span","",t(k)))},base=()=>set("",'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',"copyLink");base();let tm;b.addEventListener("click",()=>{copyTxt(u).then(ok=>{clearTimeout(tm);if(ok)set("ok",'<path d="M5 13l4 4L19 7"/>',"copied");else set("no",'<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',"copyFail");tm=setTimeout(base,2000)})});return b};
+const gameLink=(u,cls)=>{const a=mk("a",cls);a.href=u;a.rel="noreferrer";if(window.self!==window.top){a.target="_blank";a.addEventListener("click",e=>{try{window.top.location.href=u;e.preventDefault()}catch(_){}})}return a};
+const showTip=el=>{
+  clearTimeout(tipTimer);
+  const tb=$("tipbox"),tip=el.dataset.tip,m=el.textContent,en=tipEnemies(tip);tb.textContent="";
+  const hd=mk("div","tiphead"),ht=mk("div");if(ICO[m]){const i=mk("img");i.src=ICO[m];i.alt="";hd.append(i)}
+  ht.append(mk("small","",t("farmTip")),mk("b","",m));hd.append(ht);tb.append(hd);
+  tip.split(" | ").forEach(s=>{const p=mk("p","tipsrc"),k=s.indexOf(": ");if(k>0)p.append(mk("b","",s.slice(0,k)),s.slice(k+2));else p.textContent=s;tb.append(p)});
+  if(en.length){
+    const g=mk("div","tipimgs");
+    en.forEach(n=>{
+      const u=EG[n]&&"https://"+gameHost+"/#"+EG[n],c=mk("div","tipcell"),pic=u?gameLink(u,"tippic"):mk("div","tippic"),i=mk("img"),f=mk("div","tipinfo");
+      i.src=EN[n];i.alt="";pic.append(i);f.append(mk("div","tipname",n));
+      if(u){pic.tabIndex=-1;pic.setAttribute("aria-hidden","true");const go=gameLink(u,"tipbtn go"),ac=mk("div","tipact");go.innerHTML=tipSvg('<path d="M10 5H7a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/><path d="M14 4h6v6"/><path d="M20 4l-9 9"/>');go.append(mk("span","",t("openGame")));ac.append(go,copyBtn(u));f.append(ac)}
+      c.append(pic,f);g.append(c)});
+    tb.append(g);if(en.some(n=>EG[n]))tb.append(mk("div","tiphint",t("linkHint")));
+  }
+  tb.hidden=false;tb.scrollTop=0;
+  const r=el.getBoundingClientRect(),w=tb.offsetWidth,h=tb.offsetHeight,x=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-w-8));
+  let y=r.top-h-8;if(y<8)y=r.bottom+8;y=Math.max(8,Math.min(y,window.innerHeight-h-8));
+  tb.style.left=x+"px";tb.style.top=y+"px"};
 const hideTip=()=>{clearTimeout(tipTimer);$("tipbox").hidden=true};
 const hideTipSoon=()=>{clearTimeout(tipTimer);tipTimer=setTimeout(hideTip,300)};
 const tipOf=e=>e.target.closest?e.target.closest("[data-tip]"):null;
@@ -692,7 +726,7 @@ sh.addEventListener("pointerout",e=>{if(e.pointerType!=="mouse")return;if(tipOf(
 sh.addEventListener("focusin",e=>{const el=tipOf(e);if(el)showTip(el)});
 sh.addEventListener("focusout",e=>{if(!tipOf(e))return;const lab=e.target.closest("label");if(lab&&lab.contains(e.relatedTarget))return;if(inTipBox(e.relatedTarget))return;hideTip()});
 sh.addEventListener("click",e=>{if(inTipBox(e.target))return;const el=tipOf(e);if(el){showTip(el);return}const lab=e.target.closest?e.target.closest("label"):null;if(lab&&lab.querySelector("[data-tip]"))return;hideTip()});
-window.addEventListener("scroll",hideTip,true);sh.addEventListener("scroll",hideTip,true);
+window.addEventListener("scroll",hideTip,true);sh.addEventListener("scroll",e=>{if(!inTipBox(e.target))hideTip()},true);
 function buildChars(){const L=CHARS[st.el],sel=st.ch[st.el],box=$("chars"),key=st.el||"";box.hidden=!L;box.dataset.e=key;if(box.dataset.b!==key||!L){box.innerHTML=L?L.map(c=>`<button type="button" class="ch" data-ch="${c.id}" title="${c.n}" aria-label="${c.n}"><img alt="" src="${c.img}"><span>${c.n}</span></button>`).join(""):"";box.dataset.b=key}box.querySelectorAll(".ch").forEach(b=>b.classList.toggle("on",sel===b.dataset.ch));box.classList.toggle("focus",!!(L&&sel))}
 function applyView(){const v=view();host.setAttribute("data-view",v);const h=$("hint");h.classList.toggle("off",v==="calc");if(v!=="calc")h.textContent=v==="none"?t("pickEl"):v==="soon"?t("soon"):t("pickChar");$("chars").hidden=!CHARS[st.el];$("elNote").hidden=!(SPL[st.el]&&v==="calc")}
 $("chars").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;const id=b.dataset.ch;if(st.ch[st.el]===id){if(isDbl("ch:"+id))backToChars();return}lastTap={k:"",t:0};st.ch[st.el]=id;save();buildChars();applyView();buildTotal();buildStocks();render();playIn()});
